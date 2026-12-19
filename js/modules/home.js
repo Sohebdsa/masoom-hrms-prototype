@@ -12,7 +12,7 @@
   .home-ci .meta span{display:inline-flex;gap:6px;align-items:center}
   .home-cibtn{width:128px;height:128px;border-radius:50%;border:0;background:var(--gold);color:#2b1a00;font:inherit;font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 8px rgba(245,179,36,.22);flex:none}
   .home-cibtn svg.lucide{width:28px;height:28px}
-  .home-cibtn.out{background:#fff;color:#4a1d3a;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+  .home-cibtn.out{background:#fff;color:var(--plum);box-shadow:0 0 0 8px rgba(255,255,255,.18)}
   .home-cibtn.done{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;cursor:default}
   .home-ci-mini{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

@@ -25,6 +25,15 @@
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- colour themes (data-palette on <html>) ---------- */
+:root[data-palette=ocean]{--plum:#0f3d5e;--plum-2:#1b5a85;--plum-soft:light-dark(#e8f2f9,#142634);--gold:#3fc1c9;--gold-soft:light-dark(#e2f7f8,#0f3033);--primary:light-dark(#0f3d5e,#7cc4f0)}
+:root[data-palette=forest]{--plum:#1f4d36;--plum-2:#2d6a4b;--plum-soft:light-dark(#e9f4ee,#152a1f);--gold:#e9b949;--gold-soft:light-dark(#fdf4dd,#352a10);--primary:light-dark(#1f4d36,#7fd3a6)}
+:root[data-palette=sunset]{--plum:#8a2f1d;--plum-2:#a8432d;--plum-soft:light-dark(#fbece7,#33190f);--gold:#ffb347;--gold-soft:light-dark(#fff3e0,#3a2810);--primary:light-dark(#8a2f1d,#ff9a7d)}
+:root[data-palette=slate]{--plum:#26303e;--plum-2:#3a4657;--plum-soft:light-dark(#eef1f5,#1c222b);--gold:#7aa2f7;--gold-soft:light-dark(#e9f0fe,#18233a);--primary:light-dark(#2f4a72,#9db8f5)}
+:root[data-palette=royal]{--plum:#2e2a7a;--plum-2:#433d9e;--plum-soft:light-dark(#eeedfb,#1d1b3a);--gold:#f4a6c6;--gold-soft:light-dark(#fdeef4,#3a1a29);--primary:light-dark(#3a35a0,#a9a4ff)}
+.theme-swatches{display:flex;gap:6px;margin-top:6px}
+.theme-swatches i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}

@@ -468,6 +468,17 @@
     reviews: 'Reviews are visible to the employee, their managers, HR and leadership.',
   };
 
+  const SWATCH = { plum: ['#4a1d3a', '#f5b324'], ocean: ['#0f3d5e', '#3fc1c9'], forest: ['#1f4d36', '#e9b949'], sunset: ['#8a2f1d', '#ffb347'], slate: ['#26303e', '#7aa2f7'], royal: ['#2e2a7a', '#f4a6c6'] };
+  function themeCard() {
+    const p = App.prefs();
+    const opts = list => list.map(([v, l]) => ({ value: v, label: l }));
+    const sw = SWATCH[p.theme].map(c => `<i style="background:${c}"></i>`).join('');
+    return `<div class="mb">${UI.card({ title: 'Appearance', body: `<div class="grid g2" style="gap:0 16px">
+      ${UI.field('Colour theme', UI.select('theme-sel', opts(App.THEMES), p.theme) + `<div class="theme-swatches" aria-hidden="true">${sw}</div>`)}
+      ${UI.field('Light or dark', UI.select('mode-sel', opts(App.MODES), p.mode), 'Saved in this browser only')}
+      </div>` })}</div>`;
+  }
+
   App.route('employee', {
     title: p => (DB.emp(p[0] || App.me.code) || {}).name || 'Employee',
     render(params) {
@@ -481,6 +492,7 @@
       let body;
       if (!tabAccess(code, tab)) body = UI.card({ body: lock('You do not have access to this section', LOCKS[tab] || 'Restricted.') });
       else body = RENDER[tab](e);
+      if (tab === 'profile' && isSelf(code)) body = themeCard() + body;
       const banner = e.status === 'Notice period' ? `<div class="banner mb">${UI.icon('log-out')}<span>${esc(e.name.split(' ')[0])} is serving notice. ${isHR() ? `<a href="#offboarding">View offboarding</a>` : ''}</span></div>`
         : e.status === 'Onboarding' ? `<div class="banner info mb">${UI.icon('user-plus')}<span>Onboarding in progress. ${isHR() ? `<a href="#onboarding">View checklist</a>` : ''}</span></div>`
         : e.status === 'Invited' ? `<div class="banner info mb">${UI.icon('mail')}<span>Invite sent. Joins on ${UI.date(e.joinDate)}.</span></div>`

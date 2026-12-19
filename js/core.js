@@ -282,7 +282,23 @@
       document.querySelectorAll('#drawer a[href^="#"]').forEach(a => a.addEventListener('click', () => { UI.closeDrawer(); if (location.hash === a.getAttribute('href')) setTimeout(App.render); }));
     },
 
+    THEMES: [['plum', 'Plum and gold (default)'], ['ocean', 'Ocean'], ['forest', 'Forest'], ['sunset', 'Sunset'], ['slate', 'Slate'], ['royal', 'Royal']],
+    MODES: [['system', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']],
+    prefs() {
+      let t = 'plum', m = 'system';
+      try { t = localStorage.getItem('masoom-theme') || t; m = localStorage.getItem('masoom-mode') || m; } catch (e) { /* ignore */ }
+      return { theme: App.THEMES.some(x => x[0] === t) ? t : 'plum', mode: App.MODES.some(x => x[0] === m) ? m : 'system' };
+    },
+    applyTheme(theme, mode) {
+      const cur = App.prefs(); theme = theme || cur.theme; mode = mode || cur.mode;
+      const r = document.documentElement;
+      if (theme === 'plum') r.removeAttribute('data-palette'); else r.dataset.palette = theme;
+      if (mode === 'system') r.removeAttribute('data-theme'); else r.dataset.theme = mode;
+      try { localStorage.setItem('masoom-theme', theme); localStorage.setItem('masoom-mode', mode); } catch (e) { /* ignore */ }
+    },
+
     boot() {
+      App.applyTheme();
       document.body.innerHTML = `<header class="topbar" id="topbar"></header><aside class="sidebar" id="sidebar"></aside><main class="main" id="page"></main>`;
       let role = 'employee';
       try { role = localStorage.getItem('masoom-role') || 'employee'; } catch (e) { /* ignore */ }
@@ -316,7 +332,11 @@
         if (fn) fn(f, ev); else UI.simulate('Saved (simulated)');
       });
       document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { UI.closeModal(); UI.closeDrawer(); } });
-      document.addEventListener('change', ev => { if (ev.target.id === 'role-sel') App.setRole(ev.target.value); });
+      document.addEventListener('change', ev => {
+        if (ev.target.id === 'role-sel') App.setRole(ev.target.value);
+        else if (ev.target.id === 'theme-sel') { App.applyTheme(ev.target.value, null); App.refresh(); UI.toast('Theme changed', 'palette'); }
+        else if (ev.target.id === 'mode-sel') { App.applyTheme(null, ev.target.value); App.refresh(); UI.toast('Appearance changed', 'sun-moon'); }
+      });
       document.addEventListener('input', ev => { if (ev.target.id === 'global-search') App.search(ev.target.value); });
       window.addEventListener('hashchange', App.render);
 
